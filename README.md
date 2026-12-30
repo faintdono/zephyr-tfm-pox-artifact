@@ -30,7 +30,8 @@ where all evaluation results were measured.
 | `conf/` | Kconfig overlays and the TF-M project config (NS-interrupt masking) |
 | `third_party/beebs/` | Three BEEBS kernels (GPL-3.0, unmodified, pinned; see `SOURCE.txt`) |
 
-The PoX secure-side code lives in the TF-M tree (PoX branch), not in
+The PoX secure-side code lives in the TF-M tree (PoX branch, see
+[Prerequisites](#prerequisites)), not in
 this repository: `secure_fw/partitions/proof_of_execution/` (dedicated
 partition), the PoX additions in `secure_fw/partitions/initial_attestation/`,
 and the NS interface in `interface/`.
@@ -117,7 +118,8 @@ Standard Zephyr development environment (SDK 0.16.8, west, CMake,
 QEMU) — see the [Zephyr Getting Started Guide](https://docs.zephyrproject.org/latest/develop/getting_started/index.html).
 The app expects a workspace at `~/zephyrproject` (override with
 `ZEPHYR_WORKSPACE`), with the TF-M module replaced by the PoX branch
-(`zephyr-tfm-2.2.2-pox-dev`). The scripts find west, the SDK and the
+(`zephyr-tfm-2.2.2-pox-dev`), available at
+<https://anonymous.4open.science/r/trusted-firmware-m-BCE5/>. The scripts find west, the SDK and the
 TF-M tree on their own (and set `ZEPHYR_TOOLCHAIN_VARIANT=zephyr`,
 which CMake 4.4+ needs); `tools/pox env` shows what they found.
 
