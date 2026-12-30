@@ -1,0 +1,43 @@
+common:
+  tags:
+    - trusted-firmware-m
+    - pox
+  # Only platform the checked-in PoX credentials are signed for: the
+  # verifier signature binds sample_function1's runtime address, so
+  # other boards need re-signed credentials (tools/pox build handles
+  # that outside twister).
+  platform_allow:
+    - mps2/an521/cpu0/ns
+  integration_platforms:
+    - mps2/an521/cpu0/ns
+  harness: console
+  harness_config:
+    type: multi_line
+    regex:
+      - "=== \\[1\\] PoX function run ==="
+      - "function output: 11 \\(input 10 \\+ 1\\)"
+      - "=== \\[2\\] PoX security test: 38/38 scenarios passed ==="
+
+sample:
+  name: "TF-M Proof-of-Execution (PoX) Sample"
+  description: >
+    Executes a non-secure function through both PoX paths (standalone
+    partition and attestation partition) with verifier-signed session
+    credentials (the request binds a sequence number the device keeps
+    in ITS), then runs adversarial scenarios (replay, forged
+    signature, faddr redirection, session-id substitution, malformed
+    credentials, replay after a reboot, forged-request flood, hand-crafted malformed
+    raw-wire requests hitting the secure-side deserializer) that must
+    all be rejected, plus a fresh-credential control that must be
+    accepted.
+
+tests:
+  sample.tfm.pox:
+    tags:
+      - trusted-firmware-m
+      - mcuboot
+      - pox
+    # Default build: request auth (sequence number bound and stored
+    # in ITS). Matches the checked-in src/pox_test_creds.h, which
+    # tools/pox sign signs for this mode (pox_test.c refuses a
+    # mismatched header at compile time).

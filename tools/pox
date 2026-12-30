@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# pox - launcher for tools/poxtools (see tools/poxtools/cli.py).
+#
+# Runs the package with west's venv python, which already has the
+# dependencies (cryptography for signing, pyserial for hardware
+# capture). Override with POX_PY.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+PY="${POX_PY:-}"
+if [ -z "$PY" ]; then
+    WEST="$(command -v west || echo "${ZEPHYR_WORKSPACE:-$HOME/zephyrproject}/.venv/bin/west")"
+    PY="$(dirname "$WEST")/python3"
+    [ -x "$PY" ] || PY=python3
+fi
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m poxtools "$@"

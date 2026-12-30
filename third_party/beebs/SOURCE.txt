@@ -1,0 +1,5 @@
+BEEBS (Bristol/Embecosm Embedded Benchmark Suite)
+Source: https://github.com/mageec/beebs
+Commit: 049ded9f3aeb5591f553879d3a0376b8614e9422
+License: GPL-3.0 (see COPYING)
+Files: the three kernels used by TRACES (Caulfield et al., 2024): prime, crc32, sglib-arraybinsearch, plus support headers. Unmodified.

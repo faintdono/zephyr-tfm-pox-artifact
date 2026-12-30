@@ -1,0 +1,27 @@
+# Build output ---------------------------------------------------------
+# west/CMake build trees. Everything under them is regenerable; the
+# variant builds (build-lpc-att, build-baseline, ...) are created by the
+# footprint workflow in BENCHMARKING.md. `build-*/` also covers
+# build-test/ (`tools/pox test` step logs).
+build/
+build-*/
+*-prefix/
+
+# Toolchain / editor droppings
+compile_commands.json
+.vscode/
+.history/
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# Virtualenvs ----------------------------------------------------------
+# .pyocd-venv  : hardware flashing/debug tooling (BENCHMARKING.md)
+# verifier/.venv: bootstrapped by tools/verifier/verify.sh on first run
+.venv/
+.pyocd-venv/
+tools/verifier/.venv/
+
+# NOT ignored ----------------------------------------------------------
+# src/pox_*_creds.h are tracked: they are generated, but a build is
+# only reproducible alongside the credentials it was signed with.

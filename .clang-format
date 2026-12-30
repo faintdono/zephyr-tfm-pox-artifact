@@ -1,0 +1,27 @@
+# Style for the application sources in src/ (the TF-M tree has its own).
+# 4-space indent, Linux braces, 80 columns. Run:
+#   clang-format -i src/*.c src/*.h
+# Generated headers (src/pox_*_creds.h) and third_party/ are excluded,
+# see .clang-format-ignore.
+BasedOnStyle: LLVM
+IndentWidth: 4
+UseTab: Never
+ColumnLimit: 80
+BreakBeforeBraces: Linux
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AlignConsecutiveMacros: Consecutive
+AlignTrailingComments: true
+AlignAfterOpenBracket: Align
+AlignArrayOfStructures: Left
+Cpp11BracedListStyle: false
+IndentPPDirectives: AfterHash
+PPIndentWidth: 2
+IndentCaseLabels: false
+PointerAlignment: Right
+SortIncludes: Never
+IncludeBlocks: Preserve
+ReflowComments: false
+MaxEmptyLinesToKeep: 1
